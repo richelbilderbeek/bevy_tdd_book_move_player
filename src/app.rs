@@ -19,18 +19,16 @@ pub fn create_app(velocity: Vec2) -> App {
 }
 
 fn move_player(mut query: Query<(&mut Transform, &Player)>) {
-    let (mut player_sprite, player) = query.single_mut();
+    let (mut player_sprite, player) = query.single_mut().unwrap();
     player_sprite.translation.x += player.velocity.x;
     player_sprite.translation.y += player.velocity.y;
 }
 
 fn add_player(mut commands: Commands, velocity: Vec2) {
     commands.spawn((
-        Sprite {
-            transform: Transform {
-                scale: Vec3::new(64.0, 32.0, 0.0),
-                ..default()
-            },
+        Sprite::default(),
+        Transform {
+            scale: Vec3::new(64.0, 32.0, 0.0),
             ..default()
         },
         Player { velocity },
@@ -46,21 +44,21 @@ fn count_n_players(app: &mut App) -> usize {
 #[cfg(test)]
 fn get_player_position(app: &mut App) -> Vec2 {
     let mut query = app.world_mut().query::<(&Transform, &Player)>();
-    let (transform, _) = query.single(app.world());
+    let (transform, _) = query.single(app.world()).unwrap();
     transform.translation.xy()
 }
 
 #[cfg(test)]
 fn get_player_size(app: &mut App) -> Vec2 {
     let mut query = app.world_mut().query::<(&Transform, &Player)>();
-    let (transform, _) = query.single(app.world());
+    let (transform, _) = query.single(app.world()).unwrap();
     transform.scale.xy()
 }
 
 #[cfg(test)]
 fn get_player_velocity(app: &mut App) -> Vec2 {
     let mut query = app.world_mut().query::<&Player>();
-    let player = query.single(app.world());
+    let player = query.single(app.world()).unwrap();
     player.velocity
 }
 
